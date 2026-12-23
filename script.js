@@ -50,6 +50,8 @@ function copyRichText() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY = 'paed_seizure_data';
+  // Entries live in sessionStorage only, so they go when the tab closes. Remove any copy an older version left on the device.
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
   const getEl = id => document.getElementById(id);
 
   // ---------- helpers ----------
@@ -138,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     SINGLE_CHECKS.forEach(id => { const el = getEl(id); if (el) flat.checks[id] = el.checked; });
     DRUG_CHECKS.forEach(id => { const el = getEl(id); if (el) flat.checks[id] = el.checked; });
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(flat)); } catch (e) { /* ignore quota errors */ }
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(flat)); } catch (e) { /* ignore quota errors */ }
     flashSaved();
   }
 
@@ -147,11 +149,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = getEl('saveStatus');
     if (!el) return;
     clearTimeout(saveFlashTimer);
-    el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Auto-save';
+    el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Cleared when tab closes';
   }
 
   function loadState() {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     try {
       const flat = JSON.parse(raw);
@@ -555,7 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------- reset ----------
   getEl('btnReset').addEventListener('click', () => {
     if (confirm('Reset form? All data will be lost.')) {
-      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
       location.reload();
     }
   });
