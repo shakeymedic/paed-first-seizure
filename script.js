@@ -232,6 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------- age calc ----------
   getEl('p_dob').addEventListener('input', () => {
     getEl('p_age').value = calcAge(getEl('p_dob').value);
+    updateDoses();
     updateNotes();
   });
 
@@ -267,20 +268,35 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ---------- drug dose calculations ----------
+  // Buccal midazolam for status epilepticus by BNFc age band (checked 23 Dec 2026):
+  // neonate 300 micrograms/kg; 1-2 months 300 micrograms/kg (max 2.5 mg); 3-11 months 2.5 mg;
+  // 1-4 years 5 mg; 5-9 years 7.5 mg; 10-17 years 10 mg. Returns '' when it cannot be worked out.
+  function buccalMidazolam(months, wt) {
+    if (months === null || months < 0) return '';
+    if (months < 3) {
+      if (!wt || isNaN(wt) || wt <= 0) return '';
+      const mg = months < 1 ? wt * 0.3 : Math.min(wt * 0.3, 2.5);
+      return `≈ ${round(mg,1)} mg`;
+    }
+    if (months < 12) return '2.5 mg';
+    if (months < 60) return '5 mg';
+    if (months < 120) return '7.5 mg';
+    return '10 mg';
+  }
+
   function updateDoses() {
     const wt = parseFloat(getEl('p_weight').value);
     const setDose = (id, text) => { const el = getEl(id); if (el) el.textContent = text; };
+    setDose('dose_midazolam', buccalMidazolam(ageInMonths(getEl('p_dob').value), wt));
     if (!wt || isNaN(wt) || wt <= 0) {
-      ['dose_midazolam','dose_lorazepam','dose_phenytoin','dose_levetiracetam','dose_dextrose','dose_ceftriaxone'].forEach(id => setDose(id, ''));
+      ['dose_lorazepam','dose_phenytoin','dose_levetiracetam','dose_dextrose','dose_ceftriaxone'].forEach(id => setDose(id, ''));
       return;
     }
-    const midaz = Math.min(wt * 0.2, 10);
     const loraz = Math.min(wt * 0.1, 4);
-    const phenytoin = Math.min(wt * 20, 1000);
+    const phenytoin = wt * 20; // BNFc: 20 mg/kg loading dose, no maximum given
     const leveti = Math.min(wt * 40, 3000);
     const dextrose = wt * 2;
     const ceftri = Math.min(wt * 80, 4000);
-    setDose('dose_midazolam', `≈ ${round(midaz,1)} mg`);
     setDose('dose_lorazepam', `≈ ${round(loraz,2)} mg`);
     setDose('dose_phenytoin', `≈ ${round(phenytoin,0)} mg`);
     setDose('dose_levetiracetam', `≈ ${round(leveti,0)} mg`);
