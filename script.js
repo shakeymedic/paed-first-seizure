@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function val(id) { const el = getEl(id); return el ? el.value : ''; }
 
   function ph(text) {
-    return `<span style="color:#94a3b8">[${text || 'not recorded'}]</span>`;
+    return `<span style="color:#475569">[${text || 'not recorded'}]</span>`;
   }
   function fv(v, placeholder) {
     return (v !== undefined && v !== null && v !== '') ? esc(v) : ph(placeholder);
@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const flags = updateRedFlags();
     const recurrenceText = updateRecurrenceRisk();
 
-    let h = `<b style="font-weight:bold;">PAEDIATRIC FIRST SEIZURE ASSESSMENT</b> <span style="color:#64748b;">[${noteTime}]</span><br><br>`;
+    let h = `<b style="font-weight:bold;">PAEDIATRIC FIRST SEIZURE ASSESSMENT</b> <span style="color:#475569;">[${noteTime}]</span><br><br>`;
 
     // Patient details
     h += heading('PATIENT DETAILS');
@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
     h += `Date/time of seizure: ${fv(val('e_date'))} ${fv(val('e_time'))} | `;
     const dur = val('e_duration');
     const prolonged = (!isNaN(parseFloat(dur)) && parseFloat(dur) > 5);
-    h += `Duration: ${dur ? esc(dur) + ' mins' : ph('not recorded')}${prolonged ? ' <span style="color:#dc2626;font-weight:bold">⚠️ PROLONGED</span>' : ''}<br>`;
+    h += `Duration: ${dur ? esc(dur) + ' mins' : ph('not recorded')}${prolonged ? ' <span style="color:#b91c1c;font-weight:bold">⚠️ PROLONGED</span>' : ''}<br>`;
     h += `Onset: ${fv(radVal('e_onset'))}<br>`;
     const movements = listVal('e_movements');
     h += `Semiology: ${movements.length ? esc(movements.join(', ')) : ph('not documented')}<br>`;
@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
     h += `Eyes: ${fv(eyes)} | Incontinence: ${fv(radVal('e_incontinence'))} | Tongue biting: ${fv(radVal('e_tonguebite'))}${radVal('e_tonguebite')==='Yes' ? ' ('+esc(radVal('e_tonguebite_where'))+')' : ''} | Colour change: ${fv(radVal('e_colour'))}<br>`;
     h += `Consciousness: ${fv(radVal('e_loc'))}${radVal('e_lvlconsciousness') ? ' (' + esc(radVal('e_lvlconsciousness')) + ')' : ''} | Post-ictal duration: ${val('e_postictal_duration') ? esc(val('e_postictal_duration')) + ' mins' : ph('not recorded')}<br>`;
     const postictal = listVal('e_postictal');
-    h += `Post-ictal features: ${postictal.length ? esc(postictal.join(', ')) : '<span style="color:#16a34a">Normal rapid recovery</span>'}<br>`;
+    h += `Post-ictal features: ${postictal.length ? esc(postictal.join(', ')) : '<span style="color:#15803d">Normal rapid recovery</span>'}<br>`;
     let focal = radVal('e_focalfeatures');
     if (focal === 'Yes') focal += ` (${esc(val('e_hemiside'))})`;
     h += `Focal features: ${fv(focal)}<br>`;
@@ -434,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (febrile === 'Yes') {
       febrileLine += ` (Temp ${fv(val('c_temp'))}°C)`;
       const months = ageInMonths(val('p_dob'));
-      if (months !== null && months >= 6 && months <= 60) febrileLine += ` — <span style="color:#d97706;font-weight:bold">⚠️ CONSIDER FEBRILE CONVULSION</span>`;
+      if (months !== null && months >= 6 && months <= 60) febrileLine += ` — <span style="color:#b45309;font-weight:bold">⚠️ CONSIDER FEBRILE CONVULSION</span>`;
     }
     h += febrileLine + `<br>`;
     h += `Febrile seizure type: ${febrile === 'Yes' ? fv(radVal('c_febrile_type')) : ph('not applicable')}<br>`;
@@ -447,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (radVal('c_medchange') === 'Yes') provokingFactors.push('Medication change/missed dose');
     if (radVal('c_stress') === 'Yes') provokingFactors.push('Emotional stress');
     if (radVal('c_provoking') === 'Yes') provokingFactors.push('Other provoking factor' + (val('c_provoking_details') ? ' — ' + val('c_provoking_details') : ''));
-    h += `Provoking factors: ${provokingFactors.length ? esc(provokingFactors.join(', ')) : '<span style="color:#16a34a">None identified</span>'}<br>`;
+    h += `Provoking factors: ${provokingFactors.length ? esc(provokingFactors.join(', ')) : '<span style="color:#15803d">None identified</span>'}<br>`;
     h += `Sleep state at onset: ${fv(radVal('c_awakestate'))}<br><br>`;
 
     // History
@@ -461,9 +461,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let dev = radVal('h_devhistory'); if ((dev === 'Delay' || dev === 'Regression') && val('h_devhistory_details')) dev += ` — ${esc(val('h_devhistory_details'))}`;
     h += `Development: ${fv(dev)}${radVal('h_milestones') ? ' (Milestones: ' + esc(radVal('h_milestones')) + ')' : ''}<br>`;
     const neurodev = listVal('h_neurodev');
-    h += `Neurodevelopmental diagnoses: ${neurodev.length ? esc(neurodev.join(', ')) : '<span style="color:#16a34a">None</span>'}<br>`;
+    h += `Neurodevelopmental diagnoses: ${neurodev.length ? esc(neurodev.join(', ')) : '<span style="color:#15803d">None</span>'}<br>`;
     const pmh = listVal('h_pmh');
-    h += `Relevant PMH: ${pmh.length ? esc(pmh.join(', ')) : '<span style="color:#16a34a">None relevant</span>'}<br>`;
+    h += `Relevant PMH: ${pmh.length ? esc(pmh.join(', ')) : '<span style="color:#15803d">None relevant</span>'}<br>`;
     h += `Current medications: ${fv(val('h_medications'), 'none recorded')} | Immunisations: ${fv(radVal('h_immunisations'))}<br><br>`;
 
     // Examination
@@ -474,18 +474,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const glu = parseFloat(val('x_glucose'));
     let gluFlag = '';
     if (!isNaN(glu)) {
-      if (glu < 3.5) gluFlag = ' <span style="color:#dc2626;font-weight:bold">⚠️ HYPOGLYCAEMIA</span>';
-      else if (glu > 15) gluFlag = ' <span style="color:#dc2626;font-weight:bold">⚠️ HYPERGLYCAEMIA</span>';
+      if (glu < 3.5) gluFlag = ' <span style="color:#b91c1c;font-weight:bold">⚠️ HYPOGLYCAEMIA</span>';
+      else if (glu > 15) gluFlag = ' <span style="color:#b91c1c;font-weight:bold">⚠️ HYPERGLYCAEMIA</span>';
     }
     h += `Glucose: ${val('x_glucose') ? esc(val('x_glucose')) + ' mmol/L' : ph('not recorded')}${gluFlag}<br>`;
     h += `Appearance: ${fv(radVal('x_appearance'))}<br>`;
     const skin = listVal('x_skin');
-    h += `Skin: ${skin.length ? esc(skin.join(', ')) : '<span style="color:#16a34a">No neurocutaneous stigmata</span>'}<br>`;
+    h += `Skin: ${skin.length ? esc(skin.join(', ')) : '<span style="color:#15803d">No neurocutaneous stigmata</span>'}<br>`;
     h += `Dysmorphic features: ${fv(radVal('x_dysmorphic'))}<br>`;
     const meningism = listVal('x_meningism');
-    h += `Meningism: ${meningism.length ? `<span style="color:#dc2626;font-weight:bold">⚠️ RED FLAG: ${esc(meningism.join(', '))}</span>` : '<span style="color:#16a34a">No meningism</span>'}<br>`;
+    h += `Meningism: ${meningism.length ? `<span style="color:#b91c1c;font-weight:bold">⚠️ RED FLAG: ${esc(meningism.join(', '))}</span>` : '<span style="color:#15803d">No meningism</span>'}<br>`;
     const icp = listVal('x_icp');
-    h += `Raised ICP signs: ${icp.length ? `<span style="color:#dc2626;font-weight:bold">⚠️ ${esc(icp.join(', '))}</span>` : '<span style="color:#16a34a">No signs of raised ICP</span>'}<br>`;
+    h += `Raised ICP signs: ${icp.length ? `<span style="color:#b91c1c;font-weight:bold">⚠️ ${esc(icp.join(', '))}</span>` : '<span style="color:#15803d">No signs of raised ICP</span>'}<br>`;
     let focalSigns = radVal('x_focalsigns'); if (focalSigns === 'Yes' && val('x_focalsigns_details')) focalSigns += ` — ${esc(val('x_focalsigns_details'))}`;
     h += `Focal neurology: ${fv(focalSigns)}<br>`;
     h += `Motor exam: ${fv(radVal('x_motor'))} | Reflexes: ${fv(radVal('x_reflexes'))} | Cerebellar: ${fv(radVal('x_cerebellar'))}<br><br>`;
@@ -518,7 +518,7 @@ document.addEventListener('DOMContentLoaded', () => {
     h += mriLine + `<br>`;
     h += `&nbsp;&nbsp;NOTE: MRI indicated within 6 weeks unless idiopathic generalised epilepsy or SeLECTS with complete seizure control<br>`;
     h += `ECG: ${fv(radVal('i_ecg'))}${val('i_ecg_result') ? ' — ' + esc(val('i_ecg_result')) : ''}<br>`;
-    h += `EEG: <span style="color:#d97706;font-weight:bold">⚠️ EEG NOT routinely indicated for first generalised tonic-clonic seizure</span> — arrange outpatient${getEl('i_eeg_recommended') && getEl('i_eeg_recommended').checked ? ' (recommended)' : ''}<br><br>`;
+    h += `EEG: <span style="color:#b45309;font-weight:bold">⚠️ EEG NOT routinely indicated for first generalised tonic-clonic seizure</span> — arrange outpatient${getEl('i_eeg_recommended') && getEl('i_eeg_recommended').checked ? ' (recommended)' : ''}<br><br>`;
 
     // Classification
     h += heading('CLASSIFICATION');
@@ -529,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Red flags
     h += heading('RED FLAGS');
-    h += flags.length ? `<span style="color:#dc2626;font-weight:bold">⚠️ ${esc(flags.join('; '))}</span><br><br>` : `<span style="color:#16a34a">No red flags identified</span><br><br>`;
+    h += flags.length ? `<span style="color:#b91c1c;font-weight:bold">⚠️ ${esc(flags.join('; '))}</span><br><br>` : `<span style="color:#15803d">No red flags identified</span><br><br>`;
 
     // Management
     h += heading('MANAGEMENT');
@@ -539,11 +539,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (getEl('drug_midazolam').checked) drugsGiven.push(`Buccal midazolam${getEl('dose_midazolam').textContent ? ' '+getEl('dose_midazolam').textContent : ''}`);
       if (getEl('drug_diazepam').checked) drugsGiven.push('Rectal diazepam');
       if (getEl('drug_lorazepam').checked) drugsGiven.push(`IV lorazepam${getEl('dose_lorazepam').textContent ? ' '+getEl('dose_lorazepam').textContent : ''}`);
-      if (getEl('drug_phenytoin').checked) drugsGiven.push(`IV phenytoin${getEl('dose_phenytoin').textContent ? ' '+getEl('dose_phenytoin').textContent : ''} <span style="color:#dc2626;font-weight:bold">(CONTRAINDICATED if suspected Dravet syndrome)</span>`);
+      if (getEl('drug_phenytoin').checked) drugsGiven.push(`IV phenytoin${getEl('dose_phenytoin').textContent ? ' '+getEl('dose_phenytoin').textContent : ''} <span style="color:#b91c1c;font-weight:bold">(CONTRAINDICATED if suspected Dravet syndrome)</span>`);
       if (getEl('drug_levetiracetam').checked) drugsGiven.push(`IV levetiracetam${getEl('dose_levetiracetam').textContent ? ' '+getEl('dose_levetiracetam').textContent : ''}`);
       h += `Active seizure treatment: ${drugsGiven.length ? drugsGiven.join(', ') : ph('not recorded')}<br>`;
     } else {
-      h += `Active seizure treatment: ${activeMgmt === 'No' ? '<span style="color:#16a34a">No active seizure treatment required</span>' : ph('not recorded')}<br>`;
+      h += `Active seizure treatment: ${activeMgmt === 'No' ? '<span style="color:#15803d">No active seizure treatment required</span>' : ph('not recorded')}<br>`;
     }
     const glucGiven = radVal('m_glucosegiven');
     h += `Glucose: ${glucGiven === 'Yes' ? 'given' + (getEl('dose_dextrose').textContent ? ' — Dextrose 10% ' + getEl('dose_dextrose').textContent : '') : fv(glucGiven, 'not required')}<br>`;

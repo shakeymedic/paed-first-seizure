@@ -16,7 +16,7 @@
   body{font-family:'Inter',sans-serif;}
   html{scroll-behavior:smooth;}
   [id^="sec-"]{scroll-margin-top:150px;}
-  input,textarea,select{border-color:#94a3b8;outline:none;transition:all .15s;}
+  input,textarea,select{border-color:#475569;outline:none;transition:all .15s;}
   input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(1,105,111,0.15);}
   ::-webkit-scrollbar{width:8px;}
   ::-webkit-scrollbar-track{background:#f1f1f1;}
@@ -125,6 +125,12 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style id="a11y-fixes">
+/* Accessibility: text contrast of at least 4.5:1 (WCAG 2.2 AA 1.4.3) */
+html .text-slate-400,html .text-slate-500,html .text-gray-400,html .text-gray-500{color:#475569}
+html [class*="bg-slate-7"] .text-slate-400,html [class*="bg-slate-8"] .text-slate-400,html [class*="bg-slate-9"] .text-slate-400,html [class*="bg-slate-7"] .text-slate-500,html [class*="bg-slate-8"] .text-slate-500,html [class*="bg-slate-9"] .text-slate-500,html [class*="bg-gray-7"] .text-gray-400,html [class*="bg-gray-8"] .text-gray-400,html [class*="bg-gray-9"] .text-gray-400,html [class*="bg-gray-8"] .text-gray-500,html [class*="bg-gray-9"] .text-gray-500{color:#cbd5e1}
+html .text-green-600{color:#15803d}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased pb-16">
 
@@ -181,20 +187,20 @@
       <section id="sec-1" class="card">
         <div class="card-header">1. Patient Details</div>
         <div class="card-body grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div class="md:col-span-2"><label class="subhead">Name</label><input type="text" id="p_name" class="w-full px-3 py-2 border rounded-md text-sm"></div>
-          <div><label class="subhead">Date of Birth</label><input type="date" id="p_dob" class="w-full px-3 py-2 border rounded-md text-sm"></div>
-          <div><label class="subhead">Age</label><input type="text" id="p_age" readonly class="w-full px-3 py-2 border rounded-md text-sm bg-slate-100 font-bold"></div>
-          <div><label class="subhead">Weight (kg)</label><input type="number" step="0.1" id="p_weight" class="w-full px-3 py-2 border rounded-md text-sm font-bold"></div>
+          <div class="md:col-span-2"><label class="subhead">Name</label><input type="text" id="p_name" aria-label="Name" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+          <div><label class="subhead">Date of Birth</label><input type="date" id="p_dob" aria-label="Date of Birth" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+          <div><label class="subhead">Age</label><input type="text" id="p_age" aria-label="Age" readonly class="w-full px-3 py-2 border rounded-md text-sm bg-slate-100 font-bold"></div>
+          <div><label class="subhead">Weight (kg)</label><input type="number" step="0.1" id="p_weight" aria-label="Weight (kg)" class="w-full px-3 py-2 border rounded-md text-sm font-bold"></div>
           <div>
             <label class="subhead">Gender</label>
-            <select id="p_gender" class="w-full px-3 py-2 border rounded-md text-sm bg-white">
+            <select id="p_gender" aria-label="Gender" class="w-full px-3 py-2 border rounded-md text-sm bg-white">
               <option value=""></option><option>Male</option><option>Female</option><option>Other/Not specified</option>
             </select>
           </div>
           <div class="md:col-span-2"><label class="subhead">Accompanied by / Witness</label><input type="text" id="p_accompanied" placeholder="Parent / carer / other — who witnessed the event?" class="w-full px-3 py-2 border rounded-md text-sm"></div>
           <div>
             <label class="subhead">Referral Source</label>
-            <select id="p_referral" class="w-full px-3 py-2 border rounded-md text-sm bg-white">
+            <select id="p_referral" aria-label="Referral Source" class="w-full px-3 py-2 border rounded-md text-sm bg-white">
               <option value=""></option><option>Ambulance</option><option>GP</option><option>Walk-in</option><option>Self</option><option>School</option><option>Other</option>
             </select>
           </div>
@@ -206,11 +212,11 @@
         <div class="card-header">2. Event Description <span class="text-[10px] font-bold bg-amber-400 text-slate-900 px-2 py-0.5 rounded ml-2">CRITICAL</span></div>
         <div class="card-body flex flex-col gap-5">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div><label class="subhead">Date of Seizure</label><input type="date" id="e_date" class="w-full px-3 py-2 border rounded-md text-sm"></div>
-            <div><label class="subhead">Time of Seizure</label><input type="time" id="e_time" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+            <div><label class="subhead">Date of Seizure</label><input type="date" id="e_date" aria-label="Date of Seizure" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+            <div><label class="subhead">Time of Seizure</label><input type="time" id="e_time" aria-label="Time of Seizure" class="w-full px-3 py-2 border rounded-md text-sm"></div>
             <div>
               <label class="subhead">Duration (minutes)</label>
-              <input type="number" step="0.5" id="e_duration" class="w-full px-3 py-2 border rounded-md text-sm font-bold">
+              <input type="number" step="0.5" id="e_duration" aria-label="Duration (minutes)" class="w-full px-3 py-2 border rounded-md text-sm font-bold">
               <p id="e_duration_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠ PROLONGED SEIZURE (&gt;5 min)</p>
             </div>
           </div>
@@ -320,7 +326,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label class="subhead">Duration of post-ictal phase (minutes)</label><input type="number" step="1" id="e_postictal_duration" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+            <div><label class="subhead">Duration of post-ictal phase (minutes)</label><input type="number" step="1" id="e_postictal_duration" aria-label="Duration of post-ictal phase (minutes)" class="w-full px-3 py-2 border rounded-md text-sm"></div>
             <div>
               <label class="subhead">Post-ictal features (select all that apply)</label>
               <div class="flex flex-wrap gap-2">
@@ -521,7 +527,7 @@
             </div>
           </div>
 
-          <div><label class="subhead">Current medications</label><textarea id="h_medications" rows="2" class="w-full px-3 py-2 border rounded-md text-sm"></textarea></div>
+          <div><label class="subhead">Current medications</label><textarea id="h_medications" aria-label="Current medications" rows="2" class="w-full px-3 py-2 border rounded-md text-sm"></textarea></div>
 
           <div>
             <label class="subhead">Immunisations up to date?</label>
@@ -541,10 +547,10 @@
           <div class="bg-slate-50 border border-slate-300 rounded-lg p-4">
             <label class="subhead">GCS</label>
             <div class="grid grid-cols-4 gap-3 items-end">
-              <div><label class="text-[11px] font-bold text-slate-500">Eyes (E)</label><input type="number" min="1" max="4" id="gcs_e" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Verbal (V)</label><input type="number" min="1" max="5" id="gcs_v" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Motor (M)</label><input type="number" min="1" max="6" id="gcs_m" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Total</label><input type="text" id="gcs_total" readonly class="w-full px-2 py-2 border rounded text-sm font-black text-center bg-teal-50 text-teal-800"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Eyes (E)</label><input type="number" min="1" max="4" id="gcs_e" aria-label="GCS eyes (E)" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Verbal (V)</label><input type="number" min="1" max="5" id="gcs_v" aria-label="GCS verbal (V)" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Motor (M)</label><input type="number" min="1" max="6" id="gcs_m" aria-label="GCS motor (M)" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Total</label><input type="text" id="gcs_total" aria-label="GCS total" readonly class="w-full px-2 py-2 border rounded text-sm font-black text-center bg-teal-50 text-teal-800"></div>
             </div>
           </div>
 
@@ -565,14 +571,14 @@
           </div>
 
           <div class="grid grid-cols-2 md:grid-cols-6 gap-3 bg-slate-50 border border-slate-300 rounded-lg p-4">
-            <div><label class="text-[11px] font-bold text-slate-500 uppercase">Temp (°C)</label><input type="number" step="0.1" id="x_temp" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
-            <div><label class="text-[11px] font-bold text-slate-500 uppercase">HR</label><input type="number" id="x_hr" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
-            <div><label class="text-[11px] font-bold text-slate-500 uppercase">RR</label><input type="number" id="x_rr" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
+            <div><label class="text-[11px] font-bold text-slate-500 uppercase">Temp (°C)</label><input type="number" step="0.1" id="x_temp" aria-label="Temp (°C)" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
+            <div><label class="text-[11px] font-bold text-slate-500 uppercase">HR</label><input type="number" id="x_hr" aria-label="Heart rate" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
+            <div><label class="text-[11px] font-bold text-slate-500 uppercase">RR</label><input type="number" id="x_rr" aria-label="Respiratory rate" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
             <div><label class="text-[11px] font-bold text-slate-500 uppercase">BP</label><input type="text" placeholder="Sys/Dia" id="x_bp" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
-            <div><label class="text-[11px] font-bold text-slate-500 uppercase">SpO2 %</label><input type="number" id="x_spo2" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
+            <div><label class="text-[11px] font-bold text-slate-500 uppercase">SpO2 %</label><input type="number" id="x_spo2" aria-label="SpO2 %" class="w-full px-2 py-2 border rounded text-sm font-bold text-center"></div>
             <div>
               <label class="text-[11px] font-bold text-slate-500 uppercase">Glucose</label>
-              <input type="number" step="0.1" id="x_glucose" class="w-full px-2 py-2 border rounded text-sm font-bold text-center">
+              <input type="number" step="0.1" id="x_glucose" aria-label="Glucose" class="w-full px-2 py-2 border rounded text-sm font-bold text-center">
               <p id="x_glucose_flag" class="text-[10px] font-bold text-red-600 mt-1 hidden"></p>
             </div>
           </div>
@@ -664,7 +670,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label class="subhead">Head circumference (cm — if infant/toddler)</label><input type="number" step="0.1" id="x_headcirc" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+            <div><label class="subhead">Head circumference (cm — if infant/toddler)</label><input type="number" step="0.1" id="x_headcirc" aria-label="Head circumference (cm — if infant/toddler)" class="w-full px-3 py-2 border rounded-md text-sm"></div>
             <div><label class="subhead">Percentile note</label><input type="text" id="x_headcirc_percentile" placeholder="e.g. 50th centile" class="w-full px-3 py-2 border rounded-md text-sm"></div>
           </div>
         </div>
@@ -677,7 +683,7 @@
           <div>
             <label class="subhead">Bedside</label>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div><label class="text-[11px] font-bold text-slate-500 uppercase">BM (mmol/L)</label><input type="number" step="0.1" id="i_bm" class="w-full px-3 py-2 border rounded-md text-sm font-bold"></div>
+              <div><label class="text-[11px] font-bold text-slate-500 uppercase">BM (mmol/L)</label><input type="number" step="0.1" id="i_bm" aria-label="BM (mmol/L)" class="w-full px-3 py-2 border rounded-md text-sm font-bold"></div>
               <div>
                 <label class="text-[11px] font-bold text-slate-500 uppercase">Urine dip</label>
                 <div class="radio-group" data-name="i_urinedip">
@@ -713,12 +719,12 @@
           <div>
             <label class="subhead">Results — critical values</label>
             <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
-              <div><label class="text-[11px] font-bold text-slate-500">Na</label><input type="number" step="0.1" id="i_na" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">K</label><input type="number" step="0.1" id="i_k" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Ca</label><input type="number" step="0.01" id="i_ca" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Mg</label><input type="number" step="0.01" id="i_mg" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Glucose</label><input type="number" step="0.1" id="i_glucose_result" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Lactate</label><input type="number" step="0.1" id="i_lactate" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Na</label><input type="number" step="0.1" id="i_na" aria-label="Sodium" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">K</label><input type="number" step="0.1" id="i_k" aria-label="Potassium" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Ca</label><input type="number" step="0.01" id="i_ca" aria-label="Calcium" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Mg</label><input type="number" step="0.01" id="i_mg" aria-label="Magnesium" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Glucose</label><input type="number" step="0.1" id="i_glucose_result" aria-label="Blood glucose result" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Lactate</label><input type="number" step="0.1" id="i_lactate" aria-label="Lactate result" class="w-full px-2 py-2 border rounded text-sm text-center"></div>
             </div>
           </div>
 
@@ -740,11 +746,11 @@
               <div class="radio-group" data-name="i_lp_performed"><label class="radio-pill"><input type="radio" name="i_lp_performed" value="Yes"><span>Yes</span></label><label class="radio-pill"><input type="radio" name="i_lp_performed" value="No"><span>No</span></label></div>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-              <div><label class="text-[11px] font-bold text-slate-500">WCC</label><input type="text" id="i_csf_wcc" class="w-full px-2 py-2 border rounded text-sm"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Protein</label><input type="text" id="i_csf_protein" class="w-full px-2 py-2 border rounded text-sm"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Glucose</label><input type="text" id="i_csf_glucose" class="w-full px-2 py-2 border rounded text-sm"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Organisms</label><input type="text" id="i_csf_organisms" class="w-full px-2 py-2 border rounded text-sm"></div>
-              <div><label class="text-[11px] font-bold text-slate-500">Opening pressure</label><input type="text" id="i_csf_pressure" class="w-full px-2 py-2 border rounded text-sm"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">WCC</label><input type="text" id="i_csf_wcc" aria-label="CSF white cell count" class="w-full px-2 py-2 border rounded text-sm"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Protein</label><input type="text" id="i_csf_protein" aria-label="CSF protein" class="w-full px-2 py-2 border rounded text-sm"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Glucose</label><input type="text" id="i_csf_glucose" aria-label="CSF glucose" class="w-full px-2 py-2 border rounded text-sm"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Organisms</label><input type="text" id="i_csf_organisms" aria-label="CSF organisms" class="w-full px-2 py-2 border rounded text-sm"></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Opening pressure</label><input type="text" id="i_csf_pressure" aria-label="CSF opening pressure" class="w-full px-2 py-2 border rounded text-sm"></div>
             </div>
           </div>
 
@@ -755,7 +761,7 @@
                 <label class="text-[11px] font-bold text-slate-500 uppercase">CT head indicated?</label>
                 <div class="radio-group" data-name="i_ct_indicated"><label class="radio-pill"><input type="radio" name="i_ct_indicated" value="Yes"><span>Yes</span></label><label class="radio-pill"><input type="radio" name="i_ct_indicated" value="No"><span>No</span></label></div>
               </div>
-              <div><label class="text-[11px] font-bold text-slate-500 uppercase">Rationale</label><input type="text" id="i_ct_rationale" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+              <div><label class="text-[11px] font-bold text-slate-500 uppercase">Rationale</label><input type="text" id="i_ct_rationale" aria-label="Rationale for CT" class="w-full px-3 py-2 border rounded-md text-sm"></div>
             </div>
             <div class="info-box mb-3">NICE: CT not routinely recommended after first seizure if examination normal. Indications for urgent CT: focal neurology, raised ICP, head injury, immunocompromised, not returned to baseline.</div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -780,7 +786,7 @@
             </div>
             <div>
               <label class="subhead">ECG result</label>
-              <select id="i_ecg_result" class="w-full px-3 py-2 border rounded-md text-sm bg-white">
+              <select id="i_ecg_result" aria-label="ECG result" class="w-full px-3 py-2 border rounded-md text-sm bg-white">
                 <option value=""></option><option>Normal</option><option>Long QT</option><option>Other</option>
               </select>
             </div>
@@ -850,7 +856,7 @@
 
           <div class="border border-slate-300 rounded-lg p-4 bg-slate-50">
             <label class="subhead">Key epilepsy syndromes — reference (for recognition, not diagnosis)</label>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table, scroll sideways to see more">
               <table class="w-full text-xs border-collapse">
                 <thead>
                   <tr class="bg-slate-200 text-slate-700">
@@ -975,7 +981,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="subhead">Disposition</label>
-              <select id="m_disposition" class="w-full px-3 py-2 border rounded-md text-sm bg-white">
+              <select id="m_disposition" aria-label="Disposition" class="w-full px-3 py-2 border rounded-md text-sm bg-white">
                 <option value=""></option>
                 <option>Discharge home</option>
                 <option>Observe and discharge</option>
@@ -1025,8 +1031,8 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label class="subhead">Responsible clinician</label><input type="text" id="m_clinician" class="w-full px-3 py-2 border rounded-md text-sm"></div>
-            <div><label class="subhead">Senior review name</label><input type="text" id="m_seniorreview" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+            <div><label class="subhead">Responsible clinician</label><input type="text" id="m_clinician" aria-label="Responsible clinician" class="w-full px-3 py-2 border rounded-md text-sm"></div>
+            <div><label class="subhead">Senior review name</label><input type="text" id="m_seniorreview" aria-label="Senior review name" class="w-full px-3 py-2 border rounded-md text-sm"></div>
           </div>
         </div>
       </section>
