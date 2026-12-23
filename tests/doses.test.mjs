@@ -2,8 +2,8 @@
 // the SharePoint copy (paed-seizure-standalone.html).
 // Doses are the ones on the tool's labels. Checked against BNFc on 23 Dec 2026: lorazepam
 // 100 micrograms/kg (max 4 mg), levetiracetam 40 mg/kg (max 3 g) and ceftriaxone 80 mg/kg
-// (max 4 g) match. Tests marked "todo" are places where the tool and BNFc differ: they are
-// reported but do not fail the run until someone decides which is right.
+// (max 4 g) match. Phenytoin 20 mg/kg with no maximum and buccal midazolam by age band
+// (2.5 / 5 / 7.5 / 10 mg; 300 micrograms/kg under 3 months) also follow BNFc.
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { openPage, closeBrowser, set, text } from './helpers.mjs';
@@ -36,7 +36,7 @@ for (const file of ['index.html', 'paed-seizure-standalone.html']) {
         assert.equal(await dose(p, 'phenytoin'), '≈ 300 mg');        // 20 mg/kg
         assert.equal(await dose(p, 'ceftriaxone'), '≈ 1200 mg');     // 80 mg/kg
         assert.equal(await dose(p, 'dextrose'), '≈ 30 ml (10% dextrose)'); // 2 ml/kg
-        assert.equal(await dose(p, 'midazolam'), '≈ 3 mg');          // tool: 0.2 mg/kg
+        assert.equal(await dose(p, 'midazolam'), '');                // by age: no DOB yet
     });
 
     test(`${file}: maximum doses for a 60 kg child`, async () => {
@@ -44,19 +44,34 @@ for (const file of ['index.html', 'paed-seizure-standalone.html']) {
         assert.equal(await dose(p, 'lorazepam'), '≈ 4 mg');
         assert.equal(await dose(p, 'levetiracetam'), '≈ 2400 mg');
         assert.equal(await dose(p, 'ceftriaxone'), '≈ 4000 mg');
-        assert.equal(await dose(p, 'midazolam'), '≈ 10 mg');
         const big = await weighed(file, 90);
         assert.equal(await dose(big, 'levetiracetam'), '≈ 3000 mg');
     });
 
-    test(`${file}: phenytoin 20 mg/kg for 60 kg (BNFc gives 20 mg/kg with no 1 g cap)`, { todo: 'tool caps phenytoin at 1 g, so a 60 kg child is offered 1000 mg not 1200 mg' }, async () => {
+    test(`${file}: phenytoin 20 mg/kg with no 1 g cap (BNFc)`, async () => {
         assert.equal(await dose(await weighed(file, 60), 'phenytoin'), '≈ 1200 mg');
     });
 
-    test(`${file}: buccal midazolam for a 15 kg 3-year-old (BNFc: 5 mg for ages 1 to 4)`, { todo: 'tool uses 0.2 mg/kg (3 mg here); BNFc doses by age band (2.5, 5, 7.5, 10 mg)' }, async () => {
-        const p = await weighed(file, 15);
-        await set(p, '#p_dob', dob({ years: 3 }));
-        assert.equal(await dose(p, 'midazolam'), '≈ 5 mg');
+    test(`${file}: buccal midazolam by BNFc age band`, async () => {
+        const p = await openPage(file);
+        const at = async (age) => { await set(p, '#p_dob', dob(age)); return dose(p, 'midazolam'); };
+        assert.equal(await at({ months: 4 }), '2.5 mg');
+        assert.equal(await at({ months: 11 }), '2.5 mg');
+        assert.equal(await at({ years: 1 }), '5 mg');
+        assert.equal(await at({ years: 4, months: 11 }), '5 mg');
+        assert.equal(await at({ years: 5 }), '7.5 mg');
+        assert.equal(await at({ years: 9, months: 11 }), '7.5 mg');
+        assert.equal(await at({ years: 10 }), '10 mg');
+        assert.equal(await at({ years: 16 }), '10 mg');
+        // under 3 months it is 300 micrograms/kg, so it needs the weight; max 2.5 mg from 1 month
+        assert.equal(await at({ months: 2 }), '');
+        await set(p, '#p_weight', 5);
+        assert.equal(await dose(p, 'midazolam'), '≈ 1.5 mg');
+        await set(p, '#p_weight', 10);
+        assert.equal(await dose(p, 'midazolam'), '≈ 2.5 mg');
+        await set(p, '#p_dob', new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 10));
+        await set(p, '#p_weight', 3.5);
+        assert.equal(await dose(p, 'midazolam'), '≈ 1.1 mg');      // neonate, no cap: 1.05 mg
     });
 
     test(`${file}: clearing the weight clears the doses`, async () => {
