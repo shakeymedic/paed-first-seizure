@@ -1,9 +1,10 @@
 // Checks the doses, GCS total and red flags the tool works out, on the website (index.html) and
 // the SharePoint copy (paed-seizure-standalone.html).
 // Doses are the ones on the tool's labels. Checked against BNFc on 23 Dec 2026: lorazepam
-// 100 micrograms/kg (max 4 mg), levetiracetam 40 mg/kg (max 3 g) and ceftriaxone 80 mg/kg
-// (max 4 g) match. Phenytoin 20 mg/kg with no maximum and buccal midazolam by age band
-// (2.5 / 5 / 7.5 / 10 mg; 300 micrograms/kg under 3 months) also follow BNFc.
+// 100 micrograms/kg (max 4 mg) and ceftriaxone 80 mg/kg (max 4 g) match; buccal midazolam by
+// age band (2.5 / 5 / 7.5 / 10 mg) follows BNFc. Phenytoin (20 mg/kg over 20 min, max 1.5 g
+// with ECG monitoring) and levetiracetam (40 to 60 mg/kg over 5 min, max 4.5 g) follow the
+// RCUK paediatric emergency algorithms, February 2026 (Jake, 1 Jan 2027: match RCUK).
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { openPage, closeBrowser, set, text } from './helpers.mjs';
@@ -32,7 +33,7 @@ for (const file of ['index.html', 'paed-seizure-standalone.html']) {
         const p = await weighed(file, 15);
         for (const drug of ['lorazepam', 'phenytoin', 'levetiracetam', 'dextrose', 'ceftriaxone']) assert.equal(await p.locator('#dose_' + drug).count(), 0, drug);
         const body = await p.textContent('body');
-        for (const s of ['0.1mg/kg, max 4mg', '20mg/kg over 20 min, max 1.5g with ECG monitoring', '40mg/kg, max 3g', 'Dextrose 10% 2ml/kg', 'Ceftriaxone 80mg/kg (max 4g)']) assert.ok(body.includes(s), s);
+        for (const s of ['0.1mg/kg, max 4mg', '20mg/kg over 20 min, max 1.5g with ECG monitoring', '40–60mg/kg over 5 min, max 4.5g', 'Dextrose 10% 2ml/kg', 'Ceftriaxone 80mg/kg (max 4g)']) assert.ok(body.includes(s), s);
         assert.ok(!/≈/.test(body), 'no worked-out dose');
     });
 
