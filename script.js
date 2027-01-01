@@ -267,17 +267,14 @@ document.addEventListener('DOMContentLoaded', () => {
     updateNotes();
   });
 
-  // ---------- drug dose calculations ----------
-  // Buccal midazolam for status epilepticus by BNFc age band (checked 23 Dec 2026):
-  // neonate 300 micrograms/kg; 1-2 months 300 micrograms/kg (max 2.5 mg); 3-11 months 2.5 mg;
-  // 1-4 years 5 mg; 5-9 years 7.5 mg; 10-17 years 10 mg. Returns '' when it cannot be worked out.
-  function buccalMidazolam(months, wt) {
-    if (months === null || months < 0) return '';
-    if (months < 3) {
-      if (!wt || isNaN(wt) || wt <= 0) return '';
-      const mg = months < 1 ? wt * 0.3 : Math.min(wt * 0.3, 2.5);
-      return `≈ ${round(mg,1)} mg`;
-    }
+  // ---------- drug doses ----------
+  // The tool shows doses per kg (in the labels) and the buccal midazolam BNFc age band. It does not work
+  // out a dose from the child's weight: a patient-specific dose calculation is likely to make software a
+  // medical device under MHRA guidance (v1.10g, October 2026). The weight is recorded in the note only.
+  // Buccal midazolam for status epilepticus by BNFc age band (checked 23 Dec 2026): 3-11 months 2.5 mg;
+  // 1-4 years 5 mg; 5-9 years 7.5 mg; 10-17 years 10 mg. Under 3 months it is 300 micrograms/kg (label).
+  function buccalMidazolam(months) {
+    if (months === null || months < 3) return '';
     if (months < 12) return '2.5 mg';
     if (months < 60) return '5 mg';
     if (months < 120) return '7.5 mg';
@@ -285,25 +282,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateDoses() {
-    const wt = parseFloat(getEl('p_weight').value);
-    const setDose = (id, text) => { const el = getEl(id); if (el) el.textContent = text; };
-    setDose('dose_midazolam', buccalMidazolam(ageInMonths(getEl('p_dob').value), wt));
-    if (!wt || isNaN(wt) || wt <= 0) {
-      ['dose_lorazepam','dose_phenytoin','dose_levetiracetam','dose_dextrose','dose_ceftriaxone'].forEach(id => setDose(id, ''));
-      return;
-    }
-    const loraz = Math.min(wt * 0.1, 4);
-    const phenytoin = wt * 20; // BNFc: 20 mg/kg loading dose, no maximum given
-    const leveti = Math.min(wt * 40, 3000);
-    const dextrose = wt * 2;
-    const ceftri = Math.min(wt * 80, 4000);
-    setDose('dose_lorazepam', `≈ ${round(loraz,2)} mg`);
-    setDose('dose_phenytoin', `≈ ${round(phenytoin,0)} mg`);
-    setDose('dose_levetiracetam', `≈ ${round(leveti,0)} mg`);
-    setDose('dose_dextrose', `≈ ${round(dextrose,1)} ml (10% dextrose)`);
-    setDose('dose_ceftriaxone', `≈ ${round(ceftri,0)} mg`);
+    const el = getEl('dose_midazolam');
+    if (el) el.textContent = buccalMidazolam(ageInMonths(getEl('p_dob').value));
   }
-  getEl('p_weight').addEventListener('input', () => { updateDoses(); updateNotes(); });
+  getEl('p_weight').addEventListener('input', updateNotes);
 
   // ---------- red flags ----------
   function computeRedFlags() {
@@ -538,17 +520,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const drugsGiven = [];
       if (getEl('drug_midazolam').checked) drugsGiven.push(`Buccal midazolam${getEl('dose_midazolam').textContent ? ' '+getEl('dose_midazolam').textContent : ''}`);
       if (getEl('drug_diazepam').checked) drugsGiven.push('Rectal diazepam');
-      if (getEl('drug_lorazepam').checked) drugsGiven.push(`IV lorazepam${getEl('dose_lorazepam').textContent ? ' '+getEl('dose_lorazepam').textContent : ''}`);
-      if (getEl('drug_phenytoin').checked) drugsGiven.push(`IV phenytoin${getEl('dose_phenytoin').textContent ? ' '+getEl('dose_phenytoin').textContent : ''} <span style="color:#b91c1c;font-weight:bold">(CONTRAINDICATED if suspected Dravet syndrome)</span>`);
-      if (getEl('drug_levetiracetam').checked) drugsGiven.push(`IV levetiracetam${getEl('dose_levetiracetam').textContent ? ' '+getEl('dose_levetiracetam').textContent : ''}`);
+      if (getEl('drug_lorazepam').checked) drugsGiven.push(`IV lorazepam`);
+      if (getEl('drug_phenytoin').checked) drugsGiven.push(`IV phenytoin <span style="color:#b91c1c;font-weight:bold">(CONTRAINDICATED if suspected Dravet syndrome)</span>`);
+      if (getEl('drug_levetiracetam').checked) drugsGiven.push(`IV levetiracetam`);
       h += `Active seizure treatment: ${drugsGiven.length ? drugsGiven.join(', ') : ph('not recorded')}<br>`;
     } else {
       h += `Active seizure treatment: ${activeMgmt === 'No' ? '<span style="color:#15803d">No active seizure treatment required</span>' : ph('not recorded')}<br>`;
     }
     const glucGiven = radVal('m_glucosegiven');
-    h += `Glucose: ${glucGiven === 'Yes' ? 'given' + (getEl('dose_dextrose').textContent ? ' — Dextrose 10% ' + getEl('dose_dextrose').textContent : '') : fv(glucGiven, 'not required')}<br>`;
+    h += `Glucose: ${glucGiven === 'Yes' ? 'given' : fv(glucGiven, 'not required')}<br>`;
     const abxGiven = radVal('m_abxgiven');
-    h += `Antibiotics: ${abxGiven === 'Yes' ? 'given' + (getEl('dose_ceftriaxone').textContent ? ' — Ceftriaxone ' + getEl('dose_ceftriaxone').textContent : '') : fv(abxGiven, 'not required')}<br>`;
+    h += `Antibiotics: ${abxGiven === 'Yes' ? 'given' : fv(abxGiven, 'not required')}<br>`;
     let neuroRef = radVal('r_neuroreferral'); if (neuroRef === 'Yes' && radVal('r_neuroreferral_urgency')) neuroRef += ` (${esc(radVal('r_neuroreferral_urgency'))})`;
     h += `Referral: Paediatric neurology ${fv(neuroRef)} | PICU: ${fv(radVal('r_picu'))}<br>`;
     h += `Child protection concern: ${fv(radVal('r_childprotection'))}<br><br>`;
